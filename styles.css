@@ -1,0 +1,54 @@
+:root{--body:#f7c928;--ink:#1b1a17;--soft:#4d4214;--mark:#b3122a;--tint:rgba(179,18,42,.13);--panel:#fff6d6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--body:#17181a;--ink:#f7cf45;--soft:#b9a565;--mark:#ff6b5e;--tint:rgba(255,107,94,.16);--panel:#232427;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--body);color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+p{margin:0}
+#ruler{position:fixed;inset:0;touch-action:none}
+#ticks{position:absolute;inset:0;width:100%;height:100%}
+#span{position:absolute;left:0;top:0;background:var(--tint)}
+#safe{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+
+#read{position:absolute;left:92px;right:92px;top:50%;transform:translateY(-50%);pointer-events:none;z-index:2;transition:transform .25s ease-out}
+@media (prefers-reduced-motion:reduce){#read{transition:none}}
+#cm{font-size:clamp(44px,13vw,84px);line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#cm small{font-size:.42em;font-weight:600;letter-spacing:0;margin-left:.2em}
+#inch{font-size:22px;margin-top:6px;font-variant-numeric:tabular-nums}
+#status{color:var(--soft);font-size:14px;margin:18px 0 10px;max-width:30ch}
+.wide #read{text-align:center}.wide #status{margin-inline:auto}
+
+button{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;pointer-events:auto}
+button.main,.unsure #check{background:var(--ink);color:var(--body)}
+button:active{opacity:.7}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+
+.guide{position:absolute;left:0;top:0;width:100%;height:44px;margin-top:-22px;cursor:ns-resize;touch-action:none;z-index:1}
+.guide::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--mark)}
+.guide i,#edge i{position:absolute;right:88px;top:11px;width:40px;height:22px;border-radius:11px;background:var(--mark)}
+.guide i::after,#edge i::after{content:"";position:absolute;inset:8px 12px;border-block:2px solid var(--body)}
+.guide:focus-visible{outline:none}.guide:focus-visible i{outline:3px solid var(--ink);outline-offset:2px}
+.wide .guide{width:44px;height:100%;margin:0 0 0 -22px;cursor:ew-resize}
+.wide .guide::before{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto}
+.wide .guide i{right:auto;left:11px;top:auto;bottom:88px;width:22px;height:40px}
+.wide .guide i::after{inset:12px 8px;border-block:0;border-inline:2px solid var(--body)}
+
+#panel{position:fixed;inset:0;z-index:5;background:var(--body);display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 16px) 0 0;touch-action:none}
+#card{position:relative;flex:none;margin-left:16px;background:var(--tint)}
+/* Both lines lie just outside the card, so the space between them is exactly one card high. */
+#card::before{content:"";position:absolute;left:0;width:100vw;top:-2px;height:2px;background:var(--mark)}
+#edge{position:absolute;left:-18px;width:100vw;bottom:-22px;height:44px;cursor:ns-resize;touch-action:none}
+#edge::before{content:"";position:absolute;left:18px;right:-4px;top:22px;height:2px;background:var(--mark)}
+#edge i{right:24px}
+#controls{margin-top:auto;background:var(--panel);padding:16px 20px calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:12px;width:100%}
+#controls>*{width:100%;max-width:560px;margin-inline:auto}
+.row{display:flex;gap:10px;align-items:center}.row.end{justify-content:flex-end}
+#controls .row button{font-size:14px;padding:0 14px}
+#reset{margin-right:auto}
+#controls button.main{color:var(--panel)}
+#less,#more{width:44px;flex:none;padding:0!important;display:grid;place-items:center}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+input[type=range]{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--mark);touch-action:none}
+label span{display:block;margin-top:4px}
+input[type=number]{font:inherit;color:inherit;width:90px;height:44px;padding:0 10px;border:1.5px solid var(--ink);border-radius:8px;background:transparent;-webkit-user-select:text;user-select:text}
